@@ -1,0 +1,239 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); }
+nav { background: #1a3a5c; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+nav .logo { color: #fff; font-size: 18px; font-weight: 500; letter-spacing: 0.5px; }
+nav .nav-links { display: flex; gap: 1.5rem; }
+nav .nav-links a { color: rgba(255,255,255,0.85); font-size: 13px; text-decoration: none; cursor: pointer; padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+nav .nav-links a:hover, nav .nav-links a.active { color: #fff; border-bottom-color: #f0c040; }
+.hero { background: linear-gradient(135deg, #1a3a5c 0%, #2a5a8c 100%); color: #fff; padding: 4rem 2rem; text-align: center; }
+.hero h1 { font-size: 28px; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 1.5rem; line-height: 1.7; }
+.hero .badge { display: inline-block; background: rgba(240,192,64,0.2); color: #f0c040; border: 1px solid rgba(240,192,64,0.4); border-radius: 20px; padding: 4px 16px; font-size: 12px; margin-bottom: 1rem; }
+.section { padding: 2.5rem 2rem; }
+.section-alt { background: var(--color-background-secondary); }
+.section-title { font-size: 18px; font-weight: 500; margin-bottom: 0.25rem; color: #1a3a5c; }
+.section-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stat-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center; }
+.stat-card .num { font-size: 24px; font-weight: 500; color: #1a3a5c; }
+.stat-card .lbl { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: #dce8f5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #1a3a5c; flex-shrink: 0; }
+.member-card { display: flex; align-items: center; gap: 12px; }
+.member-info .name { font-size: 14px; font-weight: 500; }
+.member-info .role { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.badge-role { display: inline-block; background: #e6f1fb; color: #185fa5; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-top: 4px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.gallery-item { aspect-ratio: 4/3; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); }
+.gallery-item i { font-size: 28px; color: var(--color-text-secondary); }
+.agenda-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.agenda-row:last-child { border-bottom: none; }
+.agenda-date { min-width: 48px; text-align: center; background: #1a3a5c; color: #fff; border-radius: var(--border-radius-md); padding: 6px 4px; }
+.agenda-date .day { font-size: 18px; font-weight: 500; line-height: 1; }
+.agenda-date .mon { font-size: 10px; opacity: 0.8; }
+.agenda-detail .title { font-size: 14px; font-weight: 500; }
+.agenda-detail .desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; }
+.agenda-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-top: 5px; }
+.tag-blue { background: #e6f1fb; color: #185fa5; }
+.tag-green { background: #eaf3de; color: #3b6d11; }
+.tag-amber { background: #faeeda; color: #854f0b; }
+footer { background: #1a3a5c; color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 13px; }
+.tab-bar { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 0; }
+.tab-btn { padding: 8px 16px; font-size: 13px; cursor: pointer; border: none; background: transparent; color: var(--color-text-secondary); border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+.tab-btn.active { color: #1a3a5c; border-bottom-color: #1a3a5c; font-weight: 500; }
+.section-page { display: none; }
+.section-page.active { display: block; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1rem 0; }
+</style>
+
+<h2 class="sr-only">Website resmi IKRAMABI — berisi profil organisasi, daftar pengurus, galeri kegiatan, dan jadwal agenda</h2>
+
+<nav>
+  <div class="logo"><i class="ti ti-building-community" aria-hidden="true" style="margin-right:6px;font-size:18px;vertical-align:-2px;"></i>IKRAMABI</div>
+  <div class="nav-links">
+    <a onclick="showPage('profil')" class="active" id="nav-profil">Profil</a>
+    <a onclick="showPage('pengurus')" id="nav-pengurus">Pengurus</a>
+    <a onclick="showPage('galeri')" id="nav-galeri">Galeri</a>
+    <a onclick="showPage('agenda')" id="nav-agenda">Agenda</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">Organisasi Resmi</div>
+  <h1>IKRAMABI</h1>
+  <p>Ikatan Remaja / Alumni yang berdedikasi membangun generasi unggul, berkarakter, dan berprestasi.</p>
+</div>
+
+<div id="page-profil" class="section-page active">
+  <div class="section">
+    <div class="grid-4" style="margin-bottom:1.5rem;">
+      <div class="stat-card"><div class="num">120+</div><div class="lbl">Anggota Aktif</div></div>
+      <div class="stat-card"><div class="num">8</div><div class="lbl">Program Kerja</div></div>
+      <div class="stat-card"><div class="num">15+</div><div class="lbl">Kegiatan/Tahun</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Tahun Berdiri</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-info-circle" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Tentang Kami</p>
+        <p style="font-size:14px;line-height:1.7;">IKRAMABI adalah organisasi yang berfokus pada pengembangan diri, kepemimpinan, dan kontribusi nyata bagi masyarakat. Kami berkomitmen menciptakan lingkungan yang inklusif dan inspiratif bagi seluruh anggota.</p>
+      </div>
+      <div class="card">
+        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;"><i class="ti ti-target" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Visi & Misi</p>
+        <p style="font-size:13px;font-weight:500;margin-bottom:4px;">Visi</p>
+        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px;">Menjadi organisasi terdepan dalam membentuk generasi yang beriman, cerdas, dan berdaya saing.</p>
+        <p style="font-size:13px;font-weight:500;margin-bottom:4px;">Misi</p>
+        <p style="font-size:13px;color:var(--color-text-secondary);">Mengembangkan potensi anggota melalui program pendidikan, sosial, dan kepemimpinan yang berkelanjutan.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem;"><i class="ti ti-timeline" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:4px;"></i>Sejarah Singkat</p>
+    <div class="card">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:140px;">
+          <p style="font-size:12px;color:#185fa5;font-weight:500;">2019 — Berdiri</p>
+          <p style="font-size:13px;margin-top:4px;color:var(--color-text-secondary);">IKRAMABI resmi didirikan sebagai wadah aspirasi dan pengembangan anggota.</p>
+        </div>
+        <div style="flex:1;min-width:140px;">
+          <p style="font-size:12px;color:#185fa5;font-weight:500;">2021 — Berkembang</p>
+          <p style="font-size:13px;margin-top:4px;color:var(--color-text-secondary);">Anggota tumbuh pesat dan program kerja diperluas ke bidang sosial.</p>
+        </div>
+        <div style="flex:1;min-width:140px;">
+          <p style="font-size:12px;color:#185fa5;font-weight:500;">2024 — Berprestasi</p>
+          <p style="font-size:13px;margin-top:4px;color:var(--color-text-secondary);">Meraih penghargaan organisasi terbaik tingkat wilayah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-pengurus" class="section-page">
+  <div class="section">
+    <p class="section-title">Daftar Pengurus</p>
+    <p class="section-sub">Struktur kepengurusan periode 2024/2025</p>
+    <div class="card" style="margin-bottom:12px;">
+      <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px;font-weight:500;">PIMPINAN INTI</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="member-card">
+          <div class="avatar" style="background:#dce8f5;color:#1a3a5c;">AH</div>
+          <div class="member-info"><div class="name">Ahmad Hafidz</div><div class="role">Ketua Umum</div><span class="badge-role">Ketua</span></div>
+        </div>
+        <div class="member-card">
+          <div class="avatar" style="background:#eaf3de;color:#3b6d11;">SR</div>
+          <div class="member-info"><div class="name">Siti Rahmah</div><div class="role">Wakil Ketua</div><span class="badge-role" style="background:#eaf3de;color:#3b6d11;">Wakil</span></div>
+        </div>
+        <div class="member-card">
+          <div class="avatar" style="background:#faeeda;color:#854f0b;">MF</div>
+          <div class="member-info"><div class="name">Muhammad Fauzi</div><div class="role">Sekretaris Umum</div><span class="badge-role" style="background:#faeeda;color:#854f0b;">Sekretaris</span></div>
+        </div>
+        <div class="member-card">
+          <div class="avatar" style="background:#fbeaf0;color:#99355c;">NL</div>
+          <div class="member-info"><div class="name">Nurul Lailah</div><div class="role">Bendahara Umum</div><span class="badge-role" style="background:#fbeaf0;color:#99355c;">Bendahara</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px;font-weight:500;">DIVISI PENDIDIKAN</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="member-card"><div class="avatar" style="width:32px;height:32px;font-size:11px;">RA</div><div class="member-info"><div class="name" style="font-size:13px;">Reza Ananda</div><div class="role">Koordinator</div></div></div>
+          <div class="member-card"><div class="avatar" style="width:32px;height:32px;font-size:11px;">DP</div><div class="member-info"><div class="name" style="font-size:13px;">Dewi Pertiwi</div><div class="role">Anggota</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="font-size:11px;color:var(--color-text-secondary);margin-bottom:12px;font-weight:500;">DIVISI SOSIAL</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="member-card"><div class="avatar" style="width:32px;height:32px;font-size:11px;background:#eaf3de;color:#3b6d11;">YP</div><div class="member-info"><div class="name" style="font-size:13px;">Yusuf Pratama</div><div class="role">Koordinator</div></div></div>
+          <div class="member-card"><div class="avatar" style="width:32px;height:32px;font-size:11px;background:#eaf3de;color:#3b6d11;">AM</div><div class="member-info"><div class="name" style="font-size:13px;">Aini Maulida</div><div class="role">Anggota</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-galeri" class="section-page">
+  <div class="section">
+    <p class="section-title">Galeri Kegiatan</p>
+    <p class="section-sub">Dokumentasi berbagai kegiatan dan momen IKRAMABI</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Pelantikan 2024</span></div>
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Bakti Sosial</span></div>
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Seminar Nasional</span></div>
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Outbond 2024</span></div>
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Musyawarah</span></div>
+      <div class="gallery-item"><i class="ti ti-photo" aria-hidden="true"></i><span>Halal Bihalal</span></div>
+    </div>
+    <div style="margin-top:1rem;padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);text-align:center;">
+      <p style="font-size:13px;color:var(--color-text-secondary);">Galeri ini menggunakan placeholder. Tambahkan foto nyata sesuai kebutuhan.</p>
+    </div>
+  </div>
+</div>
+
+<div id="page-agenda" class="section-page">
+  <div class="section">
+    <p class="section-title">Jadwal & Agenda</p>
+    <p class="section-sub">Kegiatan mendatang IKRAMABI</p>
+    <div class="card">
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day">20</div><div class="mon">JUN</div></div>
+        <div class="agenda-detail">
+          <div class="title">Rapat Koordinasi Bulanan</div>
+          <div class="desc">Evaluasi program kerja dan perencanaan kegiatan Juli</div>
+          <span class="agenda-tag tag-blue">Internal</span>
+        </div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day">05</div><div class="mon">JUL</div></div>
+        <div class="agenda-detail">
+          <div class="title">Seminar Kepemimpinan</div>
+          <div class="desc">Pembicara tamu dari praktisi kepemimpinan nasional</div>
+          <span class="agenda-tag tag-green">Publik</span>
+        </div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day">15</div><div class="mon">JUL</div></div>
+        <div class="agenda-detail">
+          <div class="title">Bakti Sosial Ramadan</div>
+          <div class="desc">Penyaluran bantuan kepada masyarakat kurang mampu</div>
+          <span class="agenda-tag tag-green">Sosial</span>
+        </div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day">28</div><div class="mon">JUL</div></div>
+        <div class="agenda-detail">
+          <div class="title">Musyawarah Anggota</div>
+          <div class="desc">Pemaparan laporan pertanggungjawaban kepengurusan</div>
+          <span class="agenda-tag tag-amber">Organisasi</span>
+        </div>
+      </div>
+      <div class="agenda-row">
+        <div class="agenda-date"><div class="day">10</div><div class="mon">AGS</div></div>
+        <div class="agenda-detail">
+          <div class="title">Pelatihan Keterampilan Anggota</div>
+          <div class="desc">Workshop public speaking dan manajemen waktu</div>
+          <span class="agenda-tag tag-blue">Pendidikan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-weight:500;color:#fff;margin-bottom:4px;">IKRAMABI</p>
+  <p>© 2025 IKRAMABI · Semua hak dilindungi</p>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+}
+</script>
